@@ -15,12 +15,25 @@ from fastapi.responses import JSONResponse
 from app.api.routes.patient import router as patient_router
 from app.api.routes.doctor import router as doctor_router
 from app.api.routes.admin import router as admin_router
+from app.api.routes.specializations import (
+    router as specializations_router
+)
+from app.api.routes.doctors import (
+    router as doctors_router
+)
+from app.api.routes.doctor_schedules import (
+    router as doctor_schedules_router,
+)
 
 app = FastAPI(
     title="Smart Clinic API",
     description="Appointment Management System",
     version="1.0.0"
 )
+
+app.include_router(doctors_router)
+
+app.include_router(doctor_schedules_router)
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
@@ -84,3 +97,4 @@ def database_health(db: Session = Depends(get_db)):
 app.include_router(patient_router)
 app.include_router(doctor_router)
 app.include_router(admin_router)
+app.include_router(specializations_router)
