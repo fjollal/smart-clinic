@@ -34,3 +34,9 @@ if not JWT_SECRET_KEY:
     raise RuntimeError(
         "JWT_SECRET_KEY environment variable is required"
     )
+
+
+CLINIC_TIMEZONE = os.getenv(
+    "CLINIC_TIMEZONE",
+    "Europe/Belgrade",
+)

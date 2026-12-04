@@ -24,6 +24,9 @@ from app.api.routes.doctors import (
 from app.api.routes.doctor_schedules import (
     router as doctor_schedules_router,
 )
+from app.api.routes.availability import (
+    router as availability_router,
+)
 
 app = FastAPI(
     title="Smart Clinic API",
@@ -34,6 +37,8 @@ app = FastAPI(
 app.include_router(doctors_router)
 
 app.include_router(doctor_schedules_router)
+
+app.include_router(availability_router)
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
