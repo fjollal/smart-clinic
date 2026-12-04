@@ -1,11 +1,64 @@
 
-import PlaceholderPage from "@/components/shared/placeholder-page";
+import { CalendarDays, CalendarClock, CalendarCheck } from "lucide-react";
+
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const stats = [
+  { title: "Upcoming appointments", icon: CalendarDays },
+  { title: "Pending appointments", icon: CalendarClock },
+  { title: "Completed appointments", icon: CalendarCheck },
+];
 
 export default function PatientPage() {
   return (
-    <PlaceholderPage
-      title="Patient Dashboard"
-      description="Book and manage your medical appointments."
-    />
+    <div className="space-y-6">
+
+      <div>
+        <h2 className="text-3xl font-bold text-slate-900">
+          Patient Dashboard
+        </h2>
+
+        <p className="mt-1 text-slate-500">
+          Book and manage your clinic appointments.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {stats.map(({ title, icon: Icon }) => (
+          <Card key={title}>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="text-sm font-medium">
+                {title}
+              </CardTitle>
+
+              <Icon className="h-5 w-5 text-teal-600" />
+            </CardHeader>
+
+            <CardContent>
+              <p className="text-3xl font-bold">—</p>
+              <p className="mt-1 text-xs text-slate-500">
+                Data coming soon
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>My appointments</CardTitle>
+        </CardHeader>
+
+        <CardContent className="py-12 text-center text-sm text-slate-500">
+          Appointment management coming soon.
+        </CardContent>
+      </Card>
+
+    </div>
   );
 }

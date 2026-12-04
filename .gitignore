@@ -21,3 +21,11 @@ out/
 # OS
 .DS_Store
 Thumbs.db
+
+.env.test
+!.env.test.example
+
+/test-results/
+/playwright-report/
+/playwright/.cache/
+/playwright/.auth/
